@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74aedc2a429edf14eac1e009723c71cf, type: 3}
+  m_Name: "oyun datas\u0131"
+  m_EditorClassIdentifier: 
+  lvlcost: 0000000001000000010000000100000002000000010000000300000001000000020000000100000001000000020000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+  lvl: 0000000001000000010000000100000002000000010000000300000001000000020000000100000001000000020000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+  specialcards: 000000000c000000020000000d00000004000000050000000f000000070000000e000000090000000a000000120000000c0000000d0000000e0000000f000000100000001100000012000000130000001400000015000000160000001700000018000000190000001a0000001b0000001c0000001d0000001d0000001d000000
+  description:
+  - 0
+  - Move faster
+  - Increases healt and max healt
+  - Increases power for once
+  - Increases healt slightly
+  - Increases healt and max healt for once
+  - Create posion zone if enemy toch this area they get damage and area get bigger
+    per use and add posion card to deck
+  - 'Create posion zone if enemy toch this area they get damage '
+  - give ATP and add 3 ATP card to deck
+  - Give ATP
+  - Increases ATP limit
+  - Reducces Taken damage
+  - You can pass through enemies for 5 secend
+  - You fire bullets in all direction depend on your power level
+  - 'Incraeses attack speed '
+  - You create posion zon around
+  - Card attractant
+  - Life Steal Gain healt based on your damage
+  - Your armor Incraeses for 5 secends and reflect taken damage back to attacker
+  - Incraeses attack speed
+  - Ball spin aroun you ,Incraesesing in bumber as this card level up
+  - attack burns enemies
+  - You get much more suger from enemies
+  - You push back your enemies more
+  - 'You push back the enemies around you '
+  - you attack one more time
+  - you attack Bouncing for a while
+  - increase card number in your hand
+  - your attack speed and speed and life steel incraeses but damage and repel firecost
+    decresases
+  - your healt and repel and shield incraeses but damage and speed and attack speed
+    and firecost decresases
+  - your  damage and healt and repel and firecost and regenation incraeses but speed
+    and attack speed decresases
+  - your posion damage and speed and attack speed  incraeses but fire cost decresases
+  Names:
+  - space
+  - speed
+  - healt
+  - power
+  - ribozom
+  - Healing
+  - "Golgi Apparat\u0131us"
+  - Posion
+  - Mitochondria
+  - ATP
+  - Vacuole
+  - Cell Wall
+  - Speed special
+  - Power special
+  - Mitochondria special
+  - Golgi special
+  - Card attractant
+  - Lysosome
+  - Thorny skin
+  - Attack Speed
+  - Spinning ball
+  - fire
+  - 'suger '
+  - hammer
+  - hammer special
+  - add attack
+  - Bouncing attack
+  - More cards
+  - Tiger mode
+  - Bear mode
+  - Turtle mode
+  - Snake mode
+  sprites:
+  - {fileID: 0}
+  - {fileID: 21300000, guid: 36cd11937f1dcf1478ac6768db98988b, type: 3}
+  - {fileID: 21300000, guid: ee8f64e3c87be4743be6f6eb54a528be, type: 3}
+  - {fileID: 21300000, guid: f25282c75b4a1614ea7eaa5864eee238, type: 3}
+  - {fileID: 1543460572, guid: a0d18642fbd87494a8606dda724e5234, type: 3}
+  - {fileID: 21300000, guid: 14a446eb28b4073429238687a5fac1e3, type: 3}
+  - {fileID: 78359123, guid: a0d18642fbd87494a8606dda724e5234, type: 3}
+  - {fileID: 21300000, guid: cdf3973000c9ef044851a81dce20aab3, type: 3}
+  - {fileID: 1613782518, guid: a0d18642fbd87494a8606dda724e5234, type: 3}
+  - {fileID: 21300000, guid: 59f82684bbb561c4b8032fcc32228446, type: 3}
+  - {fileID: 629589863, guid: a0d18642fbd87494a8606dda724e5234, type: 3}
+  - {fileID: 21300000, guid: c4962f2c4eee9914b81f32babf7bc278, type: 3}
+  - {fileID: 21300000, guid: 40a87a4c3b37d2d4bb02a274a8701647, type: 3}
+  - {fileID: 21300000, guid: 10d05418791087c41bb4e05c32fc4d70, type: 3}
+  - {fileID: 1613782518, guid: a0d18642fbd87494a8606dda724e5234, type: 3}
+  - {fileID: 78359123, guid: a0d18642fbd87494a8606dda724e5234, type: 3}
+  - {fileID: 21300000, guid: 45fb98be62a3d704db750de99f36fd66, type: 3}
+  - {fileID: 972983819, guid: a0d18642fbd87494a8606dda724e5234, type: 3}
+  - {fileID: 21300000, guid: 8834019cb1528bd43a33d205b78eeb04, type: 3}
+  - {fileID: 21300000, guid: f90406da1b2a69244b399f34a75c0b79, type: 3}
+  - {fileID: 21300000, guid: ce2646da20d9b914fbaf66f3d4436ac6, type: 3}
+  - {fileID: 21300000, guid: 1e22647ca9d5b684eab8fe7bf17d05ec, type: 3}
+  - {fileID: 21300000, guid: 3fe7f8019c4939f4d81bc99631abd49e, type: 3}
+  - {fileID: 21300000, guid: 04812f86dbdb77742b3983d578cefb9b, type: 3}
+  - {fileID: 21300000, guid: 18cc80f030718d64eab14244b80180c6, type: 3}
+  - {fileID: 21300000, guid: a5fa87c96ad2bf54496001c0a823d3ee, type: 3}
+  - {fileID: 21300000, guid: 7234316b57e156d4cb3afbb43cb84515, type: 3}
+  - {fileID: 629589863, guid: a0d18642fbd87494a8606dda724e5234, type: 3}
+  - {fileID: 21300000, guid: 73755bfeecc57614782289239e4bf94c, type: 3}
+  - {fileID: 21300000, guid: 302faccb526fd03498aecf6111fa7195, type: 3}
+  - {fileID: 21300000, guid: 78a0fdfb00fa51144ba94228e5fde295, type: 3}
+  - {fileID: 21300000, guid: 1e22647ca9d5b684eab8fe7bf17d05ec, type: 3}
