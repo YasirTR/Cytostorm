@@ -211,7 +211,7 @@ public class EnemyScripts : MonoBehaviour
             }
 
             pool.enemylist[type].enemystr.Enqueue(gameObject);
-            rb.velocity = Vector2.zero;
+            rb.linearVelocity = Vector2.zero;
             isshoted = false;
            
         }
@@ -333,7 +333,7 @@ public class EnemyScripts : MonoBehaviour
                 }
             }
             pool.enemylist[type].enemystr.Enqueue(gameObject);
-            rb.velocity= Vector2.zero;
+            rb.linearVelocity= Vector2.zero;
             anim.SetTrigger("dead");
             //gameObject.SetActive(false);
             isshoted = false;

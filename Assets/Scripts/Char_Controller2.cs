@@ -631,7 +631,7 @@ public class Char_Controller2 : MonoBehaviour
             adddeck();
         }
 
-        MenüCardScripts newcard = createdcard.GetComponent<MenüCardScripts>();
+        MenuCardScripts newcard = createdcard.GetComponent<MenuCardScripts>();
         if (num<=0)
         {
             if (atp>25)

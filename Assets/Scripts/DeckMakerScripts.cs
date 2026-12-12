@@ -53,9 +53,9 @@ public class DeckMakerScripts : MonoBehaviour
                     
                     if (i < cards.Count)
                     {
-                        cards[i].transform.parent.GetComponent<MenüCardScripts>().num = deck[i];
-                        cards[i].transform.parent.GetComponent<MenüCardScripts>().a = 1;
-                        cards[i].transform.parent.GetComponent<MenüCardScripts>().settext();
+                        cards[i].transform.parent.GetComponent<MenuCardScripts>().num = deck[i];
+                        cards[i].transform.parent.GetComponent<MenuCardScripts>().a = 1;
+                        cards[i].transform.parent.GetComponent<MenuCardScripts>().settext();
                         cards[i].transform.parent.gameObject.SetActive(true);
                         
                     }
@@ -64,10 +64,10 @@ public class DeckMakerScripts : MonoBehaviour
                         GameObject newcard = Instantiate(cards[0].transform.parent.gameObject);
                         newcard.transform.SetParent(cards[0].transform.parent.parent);
                         cards.Add(newcard);
-                        newcard.GetComponent<MenüCardScripts>().num = deck[i];
-                        newcard.GetComponent<MenüCardScripts>().a = 1;
+                        newcard.GetComponent<MenuCardScripts>().num = deck[i];
+                        newcard.GetComponent<MenuCardScripts>().a = 1;
                         newcard.SetActive(true);
-                        newcard.GetComponent<MenüCardScripts>().settext();
+                        newcard.GetComponent<MenuCardScripts>().settext();
 
 
                     }
