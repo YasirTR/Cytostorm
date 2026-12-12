@@ -9,7 +9,7 @@ using UnityEngine.UI;
 public class EnemyScripts : MonoBehaviour
 {
     public float damage, healt, maxhealt, speed, range, attackspeed, offset, lvl,waittime,scale,maxdistance;
-    public GameObject enemy, cardback, bosscardback, fireefect,nearest;
+    public GameObject enemy, cardback, bosscardback, fireefect,nearest,atpObj;
     public Character_Controller cc;
     public bool attacking, isdamageget,isshoted,isboss,isranged;
     public Image healtbar;
@@ -173,7 +173,7 @@ public class EnemyScripts : MonoBehaviour
             if (isboss)
             {
                 cc.score++;
-                cc.cc.Suger += cc.sugerfactor * lvl * 5;
+                cc.cc.atp += 5f;
                 GameObject newcard = Instantiate(bosscardback);
                 newcard.transform.position = transform.position;
                 int rr;
@@ -188,9 +188,8 @@ public class EnemyScripts : MonoBehaviour
             }
             else
             {
-                cc.cc.Suger += cc.sugerfactor * lvl;
                 int r = UnityEngine.Random.Range(0, 35);
-                if (r < 7)
+                if (r <= 3)
                 {
                     GameObject newcard = Instantiate(cardback);
                     newcard.transform.position = transform.position;
@@ -204,10 +203,15 @@ public class EnemyScripts : MonoBehaviour
                     newcard.name = rr.ToString();
 
                 }
+                else if(r<15)
+                {
+                    GameObject newAtp = Instantiate(atpObj);
+                    newAtp.transform.position = transform.position;
+                }
             }
 
             pool.enemylist[type].enemystr.Enqueue(gameObject);
-            rb.linearVelocity = Vector2.zero;
+            rb.velocity = Vector2.zero;
             isshoted = false;
            
         }
@@ -291,7 +295,7 @@ public class EnemyScripts : MonoBehaviour
             if (isboss)
             {
                 cc.score++;
-                cc.cc.Suger += cc.sugerfactor * lvl*5;
+                cc.cc.atp += 5f;
                 GameObject newcard = Instantiate(bosscardback);
                 newcard.transform.position = transform.position;
                 int rr;
@@ -307,7 +311,6 @@ public class EnemyScripts : MonoBehaviour
             else 
             {
                 
-                cc.cc.Suger += cc.sugerfactor * lvl;
                 int r = UnityEngine.Random.Range(0, 35);
                 if (r < 7)
                 {
@@ -323,9 +326,14 @@ public class EnemyScripts : MonoBehaviour
                     newcard.name = rr.ToString();
 
                 }
+                else if (r < 15)
+                {
+                    GameObject newAtp = Instantiate(atpObj);
+                    newAtp.transform.position = transform.position;
+                }
             }
             pool.enemylist[type].enemystr.Enqueue(gameObject);
-            rb.linearVelocity= Vector2.zero;
+            rb.velocity= Vector2.zero;
             anim.SetTrigger("dead");
             //gameObject.SetActive(false);
             isshoted = false;

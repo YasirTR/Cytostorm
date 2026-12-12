@@ -8,7 +8,7 @@ using System.Collections.Generic;
 
 public class Character_Controller : MonoBehaviour
 {
-    public float  speed, range, damage,healt,maxhealt,attackspeed,firecost,shiel,posiondamage,timescore1,lifesteal,turnspeed,sugerfactor,
+    public float  speed, range, damage,healt,maxhealt,attackspeed,shiel,posiondamage,timescore1,lifesteal,turnspeed,
         hammerpower, regenationfactor;
     public Rigidbody2D rb;
     public TextMeshProUGUI[] texts,healtandmana,endpaneltexts;
@@ -39,7 +39,6 @@ public class Character_Controller : MonoBehaviour
         speed = db.lvlcost[2]/10f;
         attackspeed = db.lvlcost[3] / 10f;
         shiel = db.lvlcost[4] / 10f;
-        firecost = 0.05f - attackspeed/10;
         Color newColor;
         if (ColorUtility.TryParseHtmlString(db.Names[0], out newColor))
         {
@@ -273,7 +272,6 @@ public class Character_Controller : MonoBehaviour
                 {
                     newbull.GetComponent<Arrow_Script>().islightning = true;
                 }
-                cc.atp -= firecost;
                 yield return new WaitForSeconds(0.1f);
             }
         }
@@ -302,7 +300,6 @@ public class Character_Controller : MonoBehaviour
                 newbull.GetComponent<Arrow_Script>().islightning = true;
             }
             newbull.transform.rotation = Quaternion.Euler(0, 0, angle);
-            cc.atp -= firecost;
         }
        
         StartCoroutine(attack());

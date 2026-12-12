@@ -4,7 +4,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 
-public class MenuCardScripts : MonoBehaviour
+public class MenüCardScripts : MonoBehaviour
 {
     public TextMeshProUGUI namet, lvlt, costt, description;
     public Image Image1;        
@@ -44,7 +44,7 @@ public class MenuCardScripts : MonoBehaviour
             if (dms.deck.Count<25)
             {
                 GameObject newcard = Instantiate(gameObject);
-                newcard.GetComponent<MenuCardScripts>().a = 1;
+                newcard.GetComponent<MenüCardScripts>().a = 1;
                 newcard.transform.SetParent(deck.transform);
                 deckbase.lvl.Add(num);
                 dms.deck.Add(num);

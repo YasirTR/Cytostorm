@@ -37,7 +37,7 @@ public class Arrow_Script : MonoBehaviour
     {
         yield return new WaitForSeconds(3);
         pool.arrowqueue.Enqueue(gameObject);
-        gameObject.GetComponent<Rigidbody2D>().linearVelocity = Vector3.zero;
+        gameObject.GetComponent<Rigidbody2D>().velocity = Vector3.zero;
         gameObject.SetActive(false);
     }
 
@@ -78,7 +78,7 @@ public class Arrow_Script : MonoBehaviour
                 target = closestEnemy.gameObject;
                 isBouncing = false;
                 Bounced = true;
-                gameObject.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
+                gameObject.GetComponent<Rigidbody2D>().velocity = Vector2.zero;
 
             }
             else if(islightning)
@@ -86,13 +86,13 @@ public class Arrow_Script : MonoBehaviour
 
                 collision.gameObject.GetComponent<EnemyScripts>().lightningbounc();
                 pool.arrowqueue.Enqueue(gameObject);
-                gameObject.GetComponent<Rigidbody2D>().linearVelocity = Vector3.zero;
+                gameObject.GetComponent<Rigidbody2D>().velocity = Vector3.zero;
                 gameObject.SetActive(false);
             }
             else
             {
                 pool.arrowqueue.Enqueue(gameObject);
-                gameObject.GetComponent<Rigidbody2D>().linearVelocity = Vector3.zero;
+                gameObject.GetComponent<Rigidbody2D>().velocity = Vector3.zero;
                 gameObject.SetActive(false);
                 target = null;
                 Bounced = false;

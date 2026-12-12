@@ -47,7 +47,7 @@ public class Card_Idle_Scripts : MonoBehaviour
 
     public void onmousebuttonup()
     {
-        if (Controller2.Suger >= db.lvlcost[Controller2.int1[number]])
+        if (Controller2.atp >= db.lvlcost[Controller2.int1[number]])
         {
             if (transform.position.x > 700 && transform.position.x < 1200 && transform.position.y < 850 && transform.position.y > 250)
             {

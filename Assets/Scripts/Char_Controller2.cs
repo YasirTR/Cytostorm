@@ -9,7 +9,7 @@ using System.Reflection;
 public class Char_Controller2 : MonoBehaviour
 {
     [Header("value")]
-    public float Suger,atp,time1,atpcost,atplimit;
+    public float atp,time1,atpcost,atplimit;
     public TextMeshProUGUI[] texts;
     public TextMeshProUGUI deckcounttext;
     public int cardinhand;
@@ -35,8 +35,7 @@ public class Char_Controller2 : MonoBehaviour
     {
         StartCoroutine(waiter());
 
-        Suger = 10;
-        atp = 5;
+        atp = 20;
         time1=1f;
         atplimit = 20;               
         ds = GameObject.Find("Deck").GetComponent<Deck_Scripts>();
@@ -74,13 +73,13 @@ public class Char_Controller2 : MonoBehaviour
     {
         bool isactive=false;
         int num = int1[number];
-        if (Suger >= db.lvlcost[num])
+        if (atp >= db.lvlcost[num])
         {
             cardinhand--;
             switch (num)
             {
                 case 1:
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
                     atpcost += 0.1f;
                     db.lvl[num]++;
@@ -95,7 +94,7 @@ public class Char_Controller2 : MonoBehaviour
                 case 2:
                     _Mychar.healt += 5;
                     _Mychar.maxhealt += 5;
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
                     db.lvl[num]++;
                     db.lvlcost[num] = db.lvl[num];
@@ -105,20 +104,18 @@ public class Char_Controller2 : MonoBehaviour
                     }
                     break;
                 case 3:
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
-                    _Mychar.firecost += 0.02f;
                     db.lvl[num]++;
                     db.lvlcost[num] = db.lvl[num];
                     _Mychar.damage += db.lvl[num] * 0.2f;
                     if (mode.isModeactive)
                     {
                         mode.damage+= db.lvl[num] * 0.2f;
-                        mode.firecost += 0.02f;
                     }
                     break;
                 case 4:
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
                     db.lvl[num]++;
                     db.lvlcost[num] = db.lvl[num];
@@ -137,13 +134,13 @@ public class Char_Controller2 : MonoBehaviour
                     }
                     int1[number] = 0;
                     // atp -= 2;
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     db.lvl[num]++;
                     db.lvlcost[num] = db.lvl[num];
                    
                     break;
                 case 6:
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     deck1.Add(7);
                     deck1.Add(7);
                     deck1.Add(7);
@@ -165,7 +162,7 @@ public class Char_Controller2 : MonoBehaviour
                     StartCoroutine(timeofzone());
                     break;
                 case 7:
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     _Mychar.zone.SetActive(true);
                     _Mychar.zonetype = "poison";
                     int1[number] = 0;
@@ -182,7 +179,7 @@ public class Char_Controller2 : MonoBehaviour
                     }
                     break;
                 case 8:
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     deck1.Add(9);
                     deck1.Add(9);
                     deck1.Add(9);
@@ -192,21 +189,21 @@ public class Char_Controller2 : MonoBehaviour
                     atp += 3 * db.lvl[num];
                     break;
                 case 9:
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     atp += db.lvl[8] * 3;
                     int1[number] = 0;
                     //db.lvl[num]++;
                     db.lvlcost[num] = db.lvl[num];
                     break;
                 case 10:
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
                     db.lvl[num]++;
                     db.lvlcost[num] = db.lvl[num];
                     atplimit += db.lvl[num] * 10;
                     break;
                 case 11:
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
                     db.lvl[num]++;
                     db.lvlcost[num] = db.lvl[num];
@@ -238,11 +235,11 @@ public class Char_Controller2 : MonoBehaviour
                         waitercount.Add(0);
                         gameObject.layer = 8;
                     }
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
                     break;
                 case 13:                   
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
                     waitcause.Add("attackaround");
                     waittimes.Add(0.1f);
@@ -274,7 +271,7 @@ public class Char_Controller2 : MonoBehaviour
                     {
                         mode.attackspeed -= db.lvl[19] * 0.1f;
                     }
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
                    
                     break;
@@ -297,11 +294,11 @@ public class Char_Controller2 : MonoBehaviour
                         waittimes.Add(3 - 0.1f * db.lvl[6]);
                         waitercount.Add(db.lvl[6] + 1);
                     }
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;                   
                     break;
                 case 16:
-                    Suger -= 2;
+                    atp -= 2;
                     int1[number] = 0;
                     waittimes.Add(1);
                     waitercount.Add(1);
@@ -310,9 +307,8 @@ public class Char_Controller2 : MonoBehaviour
                     break;
                 case 17:
 
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
-                    _Mychar.firecost += 0.01f;
                     db.lvl[num]++;
                     db.lvlcost[num] = db.lvl[num];
                     _Mychar.lifesteal += db.lvl[num] * 0.009f;
@@ -343,12 +339,12 @@ public class Char_Controller2 : MonoBehaviour
                     {
                         mode.shiel += db.lvl[11] * 0.2f;
                     }
-                    Suger -= 2;
+                    atp -= 2;
                     int1[number] = 0;
                    
                     break;
                 case 19:
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
                     _Mychar.attackspeed -= 0.05f;
                     db.lvl[num]++;
@@ -425,7 +421,7 @@ public class Char_Controller2 : MonoBehaviour
                             }
                         }
                     }
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;                                                                                    
                     db.lvl[num]++;
                     db.lvlcost[num]++;                    
@@ -446,21 +442,20 @@ public class Char_Controller2 : MonoBehaviour
                         waitcause.Add("fire*");
                         _Mychar.firetype = "fire";
                     }
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
                     db.lvl[num]++;
                     db.lvlcost[num]++;
                     break;
                 case 22:
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;                    
                     db.lvl[num]++;
                     db.lvlcost[num] = db.lvl[num];
-                    _Mychar.sugerfactor += 0.05f;
 
                     break;
                 case 23:
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
                     db.lvl[num]++;
                     db.lvlcost[num] = db.lvl[num];
@@ -471,26 +466,22 @@ public class Char_Controller2 : MonoBehaviour
                     }
                     break;
                 case 24:
-                    Suger -= db.lvlcost[num];
+                    atp = db.lvlcost[num];
                     int1[number] = 0;                                     
                     _Mychar.gameObject.transform.GetChild(3).transform.localScale= Vector3.one * ((db.lvl[num]*0.5f)+2f);
                     _Mychar.gameObject.transform.GetChild(3).gameObject.SetActive(true);                    
                     
                     break;
                 case 25:
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
                     db.lvl[num]++;
                     db.lvlcost[num] = db.lvl[num]*2;
                     _Mychar.attackcount++;
-                    _Mychar.firecost += 0.01f;
-                    if (mode.isModeactive)
-                    {
-                        mode.firecost += 0.01f;
-                    }
+                   
                     break;
                 case 26:
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
                     db.lvl[num]++;
                     db.lvlcost[num] = db.lvl[num] * 2;
@@ -513,7 +504,7 @@ public class Char_Controller2 : MonoBehaviour
                 case 27:
                     if (ds.handcount<7)
                     {
-                        Suger -= db.lvlcost[num];
+                        atp -= db.lvlcost[num];
                         int1[number] = 0;
                         db.lvl[num]++;
                         db.lvlcost[num] = db.lvl[num] * 2;
@@ -522,7 +513,7 @@ public class Char_Controller2 : MonoBehaviour
                     
                     break;
                 case 28:                   
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
                     db.lvl[num]++;
                     db.lvlcost[num] = db.lvl[num] * 2;
@@ -545,7 +536,7 @@ public class Char_Controller2 : MonoBehaviour
                     }
                     break;
                 case 29:
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
                     db.lvl[num]++;
                     db.lvlcost[num] = db.lvl[num] * 2;
@@ -568,7 +559,7 @@ public class Char_Controller2 : MonoBehaviour
                     }
                     break;
                 case 30:
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
                     db.lvl[num]++;
                     db.lvlcost[num] = db.lvl[num] * 2;
@@ -591,7 +582,7 @@ public class Char_Controller2 : MonoBehaviour
                     }
                     break;
                 case 31:
-                    Suger -= db.lvlcost[num];
+                    atp -= db.lvlcost[num];
                     int1[number] = 0;
                     db.lvl[num]++;
                     db.lvlcost[num] = db.lvl[num] * 2;
@@ -640,10 +631,10 @@ public class Char_Controller2 : MonoBehaviour
             adddeck();
         }
 
-        MenuCardScripts newcard = createdcard.GetComponent<MenuCardScripts>();
+        MenüCardScripts newcard = createdcard.GetComponent<MenüCardScripts>();
         if (num<=0)
         {
-            if (Suger>0)
+            if (atp>25)
             {
                 List<int> intl = new List<int>();
                 for (int i = 0; i < db.lvl.Count; i++)
@@ -662,7 +653,7 @@ public class Char_Controller2 : MonoBehaviour
                     if (intl.Count > 0)
                     {
                         createdcard.SetActive(true);
-                        Suger -= 1;
+                        atp -= 25;
                     }
                 }
                
@@ -710,7 +701,7 @@ public class Char_Controller2 : MonoBehaviour
     {    
       
       
-        if (num+int1.Count<=ds.handcount && num<=Suger)
+        if (num+int1.Count<=ds.handcount && num<=atp)
         {                    
             for (int i = 0; i < num; i++)
             {
@@ -722,13 +713,13 @@ public class Char_Controller2 : MonoBehaviour
             }
             if (time1>0)
             {
-                Suger -= num;
+                atp -= num;
             }           
         }
         else
         {
             int b = ds.handcount - int1.Count;
-            if (b>0 && Suger>= b)
+            if (b>0 && atp>= b)
             {
                 for (int i = 0; i < b; i++)
                 {
@@ -739,7 +730,7 @@ public class Char_Controller2 : MonoBehaviour
                 }
                 if (time1 > 0)
                 {
-                    Suger -= num;
+                    atp  -= num;
                 }                
             }
         }
@@ -923,8 +914,8 @@ public class Char_Controller2 : MonoBehaviour
 
         //texts[0].text=_Mychar.speed.ToString();
         texts[0].text="ATP: "+atp.ToString("f1")+"/"+atplimit.ToString("F1");
-        int sugerint = (int)Suger;
-        texts[1].text="Suger: "+sugerint.ToString("F0");
+        int sugerint = (int)atp;
+        texts[1].text="atp2: "+sugerint.ToString("F0");
 
         texts[2].text=  "Time"+time1.ToString("f1");
 
@@ -948,7 +939,12 @@ public class Char_Controller2 : MonoBehaviour
     {
         if (collision.CompareTag("Suger"))
         {
-            Suger++;
+            atp++;
+            Destroy(collision.gameObject);
+        }
+        if (collision.CompareTag("ATP"))
+        {
+            atp += 1;
             Destroy(collision.gameObject);
         }
 

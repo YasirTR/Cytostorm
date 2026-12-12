@@ -7,7 +7,7 @@ using UnityEngine;
 public class ModeChangeScripts : MonoBehaviour
 {
     public bool isModeactive;
-    public float speed, range, damage, healt, maxhealt, attackspeed, firecost, shiel, posiondamage, lifesteal,hammerpower, regenationfactor;
+    public float speed, range, damage, healt, maxhealt, attackspeed, shiel, posiondamage, lifesteal,hammerpower, regenationfactor;
     public Character_Controller cc;
     void Start()
     {
@@ -23,7 +23,6 @@ public class ModeChangeScripts : MonoBehaviour
             //cc.healt = healt;
             cc.maxhealt = maxhealt;
             cc.attackspeed = attackspeed;
-            cc.firecost = firecost;
             cc.shiel = shiel;
             cc.posiondamage = posiondamage;
             cc.lifesteal = lifesteal;
@@ -35,7 +34,6 @@ public class ModeChangeScripts : MonoBehaviour
             healt = 0;
             maxhealt = 0;
             attackspeed = 0;
-            firecost = 0;
             shiel = 0;
             hammerpower = 0;
         }
@@ -48,7 +46,6 @@ public class ModeChangeScripts : MonoBehaviour
                 //cc.healt = healt;
                 cc.maxhealt = maxhealt;
                 cc.attackspeed = attackspeed;
-                cc.firecost = firecost;
                 cc.shiel = shiel;
                 cc.posiondamage = posiondamage;
                 cc.lifesteal = lifesteal;
@@ -60,7 +57,6 @@ public class ModeChangeScripts : MonoBehaviour
                 healt = 0;
                 maxhealt = 0;
                 attackspeed = 0;
-                firecost = 0;
                 shiel = 0;                
                 hammerpower = 0;
 
@@ -72,7 +68,6 @@ public class ModeChangeScripts : MonoBehaviour
                 healt = cc.healt;
                 maxhealt = cc.maxhealt;
                 attackspeed = cc.attackspeed;
-                firecost = cc.firecost;
                 shiel = cc.shiel;
                 regenationfactor = cc.regenationfactor;
                 hammerpower = cc.hammerpower;                
@@ -83,7 +78,6 @@ public class ModeChangeScripts : MonoBehaviour
                 cc.lifesteal *= 1.2f;
                 cc.turnspeed *= 2;
                 cc.hammerpower *= 0.75f;
-                cc.firecost *= 0.85f;
                 break;
             case "bear":                
                 speed = cc.speed;
@@ -91,7 +85,6 @@ public class ModeChangeScripts : MonoBehaviour
                 healt = cc.healt;
                 maxhealt = cc.maxhealt;
                 attackspeed = cc.attackspeed;
-                firecost = cc.firecost;
                 hammerpower = cc.hammerpower;
 
                 cc.speed *= 0.9f;
@@ -99,7 +92,6 @@ public class ModeChangeScripts : MonoBehaviour
                 cc.healt *= 1.5f;
                 cc.maxhealt *= 1.5f;
                 cc.attackspeed *= 1.2f;
-                cc.firecost *= 1.1f;
                 cc.hammerpower *= 1.3f;
                 break;
             case "turtle":
@@ -108,7 +100,6 @@ public class ModeChangeScripts : MonoBehaviour
                 healt = cc.healt;
                 maxhealt = cc.maxhealt;
                 attackspeed = cc.attackspeed;
-                firecost = cc.firecost;
                 shiel = cc.shiel;
                 regenationfactor = cc.regenationfactor;
                 hammerpower = cc.hammerpower;
@@ -119,7 +110,6 @@ public class ModeChangeScripts : MonoBehaviour
                 cc.maxhealt *= 1.3f;
                 cc.attackspeed *= 1.5f;
                 cc.shiel *= 10;
-                cc.firecost *= 0.7f;
                 cc.turnspeed *= 0.5f;
                 cc.hammerpower *= 1.5f;
                 cc.regenationfactor *= 2f;
@@ -129,12 +119,10 @@ public class ModeChangeScripts : MonoBehaviour
                 speed = cc.speed;
                 damage = cc.damage;                                
                 attackspeed = cc.attackspeed;
-                firecost = cc.firecost;   
                 posiondamage = cc.posiondamage;
 
                 cc.speed *= 1.5f;                                               
                 cc.attackspeed *= 0.8f;                
-                cc.firecost *= 0.85f;
                 cc.posiondamage *= 2;
                 Debug.Log("snake");
                 break;
